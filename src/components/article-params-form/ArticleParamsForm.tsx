@@ -2,6 +2,7 @@ import { ArrowButton } from 'src/ui/arrow-button';
 import { Button } from 'src/ui/button';
 import { Select } from 'src/ui/select';
 import { RadioGroup } from 'src/ui/radio-group';
+import { Separator } from 'src/ui/separator';
 
 import {
 	fontFamilyOptions,
@@ -30,6 +31,10 @@ export const ArticleParamsForm = ({
 	const formRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
+		if (!isOpen) {
+			return;
+		}
+		
 		const handleClickOutside = (event: MouseEvent) => {
 			if (formRef.current && !formRef.current.contains(event.target as Node)) {
 				setIsOpen(false);
@@ -41,7 +46,7 @@ export const ArticleParamsForm = ({
 		return () => {
 			document.removeEventListener('mousedown', handleClickOutside);
 		};
-	}, []);
+	}, [isOpen]);
 
 	const [fontFamily, setFontFamily] = useState(fontFamilyOptions[0]);
 	const [fontSize, setFontSize] = useState(fontSizeOptions[0]);
@@ -76,43 +81,44 @@ export const ArticleParamsForm = ({
 			<aside
 				className={clsx(styles.container, { [styles.container_open]: isOpen })}>
 				<form className={styles.form} onSubmit={handleSubmit}>
-					<div>
-						<Select
-							title='Шрифт'
-							options={fontFamilyOptions}
-							selected={fontFamily}
-							onChange={setFontFamily}
-						/>
+					<Select
+						title='Шрифт'
+						options={fontFamilyOptions}
+						selected={fontFamily}
+						onChange={setFontFamily}
+					/>
 
-						<RadioGroup
-							title='Размер шрифта'
-							name='font-size'
-							options={fontSizeOptions}
-							selected={fontSize}
-							onChange={setFontSize}
-						/>
+					<RadioGroup
+						title='Размер шрифта'
+						name='font-size'
+						options={fontSizeOptions}
+						selected={fontSize}
+						onChange={setFontSize}
+					/>
 
-						<Select
-							title='Цвет текста'
-							options={fontColors}
-							selected={fontColor}
-							onChange={setFontColor}
-						/>
+					<Select
+						title='Цвет текста'
+						options={fontColors}
+						selected={fontColor}
+						onChange={setFontColor}
+					/>
 
-						<Select
-							title='Цвет фона'
-							options={backgroundColors}
-							selected={backgroundColor}
-							onChange={setBackgroundColor}
-						/>
+					<Separator />
 
-						<Select
-							title='Ширина контента'
-							options={contentWidthArr}
-							selected={contentWidth}
-							onChange={setContentWidth}
-						/>
-					</div>
+					<Select
+						title='Цвет фона'
+						options={backgroundColors}
+						selected={backgroundColor}
+						onChange={setBackgroundColor}
+					/>
+
+					<Select
+						title='Ширина контента'
+						options={contentWidthArr}
+						selected={contentWidth}
+						onChange={setContentWidth}
+					/>
+					
 					<div className={styles.bottomContainer}>
 						<Button
 							title='Сбросить'
